@@ -204,7 +204,7 @@ export default function Home() {
                 }
                 className="mt-1 w-full rounded-xl border border-zinc-200 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-zinc-400 dark:border-zinc-800 sm:w-48"
               >
-                <option value="">All</option>
+                <option value=""  className="bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">All</option>
                 {severities.map((s) => (
                   <option key={s} value={s}
                     className="bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200"
