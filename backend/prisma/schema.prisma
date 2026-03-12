@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Severity {
+  low
+  medium
+  critical
+}
+
+enum IncidentStatus {
+  open
+  investigating
+  resolved
+  closed
+}
+
+model Incident {
+  id               String         @id @default(uuid()) @db.Uuid
+  title            String         @unique
+  severity         Severity
+  status           IncidentStatus @default(open)
+  assignedEngineer String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([createdAt(sort: Desc)])
+  @@index([severity])
+}
+
