@@ -1,5 +1,8 @@
 # Incident Dashboard (Full Stack)
 
+System architecture:
+<img width="2120" height="1148" alt="image" src="https://github.com/user-attachments/assets/e64f3308-9f68-47fd-b711-d90939490749" />
+
 This repo contains:
 
 - **Backend** (`backend/`): Express API + WebSocket server, Prisma (Postgres), and a BullMQ queue for critical-incident alerts.
