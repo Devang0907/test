@@ -25,6 +25,7 @@ model Incident {
   severity         Severity
   status           IncidentStatus @default(open)
   assignedEngineer String?
+  version          Int            @default(0)
   createdAt        DateTime       @default(now())
   updatedAt        DateTime       @updatedAt
 

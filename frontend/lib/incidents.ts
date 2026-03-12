@@ -7,6 +7,7 @@ export type Incident = {
   severity: Severity;
   status: Status;
   assignedEngineer: string | null;
+  version: number;
   createdAt: string;
   updatedAt: string;
 };

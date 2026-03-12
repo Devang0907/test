@@ -79,7 +79,7 @@ export default function Home() {
   useEffect(() => {
     const url = wsUrl();
     const ws = new WebSocket(url);
-    ws.onmessage = () => scheduleRefresh();
+    ws.onmessage = () => {console.log("message received"); scheduleRefresh();};
     ws.onerror = () => { };
     return () => ws.close();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -102,13 +102,13 @@ export default function Home() {
     }
   }
 
-  async function updateStatus(id: string, status: Status) {
+  async function updateStatus(id: string, status: Status, version: number) {
     setError(null);
     try {
       const r = await fetch(new URL(`/incidents/${id}`, baseUrl).toString(), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status }),
+        body: JSON.stringify({ status, version }),
       });
       const data = await r.json();
       if (!r.ok) throw new Error(data?.error || "Failed to update status");
@@ -118,7 +118,7 @@ export default function Home() {
     }
   }
 
-  async function assignEngineer(id: string, engineer: string) {
+  async function assignEngineer(id: string, engineer: string, version: number) {
     setError(null);
     try {
       const r = await fetch(
@@ -126,7 +126,7 @@ export default function Home() {
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ engineer }),
+          body: JSON.stringify({ engineer, version }),
         }
       );
       const data = await r.json();
@@ -249,8 +249,8 @@ export default function Home() {
                   <IncidentRow
                     key={i.id}
                     incident={i}
-                    onUpdateStatus={(s) => void updateStatus(i.id, s)}
-                    onAssign={(eng) => void assignEngineer(i.id, eng)}
+                    onUpdateStatus={(s) => void updateStatus(i.id, s, i.version)}
+                    onAssign={(eng) => void assignEngineer(i.id, eng, i.version)}
                   />
                 ))}
                 {!loading && incidents.length === 0 ? (
